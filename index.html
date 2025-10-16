@@ -1,0 +1,336 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>School Graduation Registration</title>
+  <style>
+    :root {
+      --primary: #7b1b1b;
+      --secondary: #2ecc71;
+      --accent: #e74c3c;
+      --light: #ecf0f1;
+      --dark: #2c3e50;
+      --shadow: rgba(0, 0, 0, 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: url("Screenshot 2025-09-28 000111 - Copy.png") no-repeat center center fixed;
+      background-size: cover;
+      color: var(--dark);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+    }
+
+    /* dark overlay */
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 800px;
+      background-color: white;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px var(--shadow);
+      overflow: hidden;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), #501010);
+      color: white;
+      padding: 30px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      background: url("IMG-20250710-WA0113.jpg") no-repeat center center;
+      background-size: 130px 130px;
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+    }
+
+    /* moving shapes (soft white shaded) */
+    header::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.08"><path d="M30,30 L70,30 L70,70 L30,70 Z" fill="white" /><path d="M20,20 L50,20 L50,50 L20,50 Z" fill="white" /><path d="M50,50 L80,50 L80,80 L50,80 Z" fill="white" /></svg>');
+      background-repeat: repeat;
+      animation: float 20s infinite linear;
+    }
+
+    @keyframes float {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      100% { transform: translate(-50px, -50px) rotate(360deg); }
+    }
+
+    h1 {
+      font-size: 2.3rem;
+      margin-top: 130px;
+      margin-bottom: 10px;
+      position: relative;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      position: relative;
+    }
+
+    .form-container {
+      padding: 30px;
+    }
+
+    .form-section {
+      margin-bottom: 30px;
+      padding: 25px;
+      background-color: #f9f9f9;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px var(--shadow);
+    }
+
+    .form-section h2 {
+      color: var(--primary);
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 14px 15px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(123, 27, 27, 0.2);
+    }
+
+    .btn {
+      padding: 14px 25px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 6px var(--shadow);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #501010);
+      color: white;
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, var(--secondary), #27ae60);
+      color: white;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 15px;
+      margin-top: 30px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.9rem;
+      background-color: #f9f9f9;
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2rem;
+        margin-top: 100px;
+      }
+      .btn { width: 100%; }
+    }
+  </style>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <h1><i class="fas fa-graduation-cap"></i> Welcome to the Ultimate Leader Muumandu Hills Academy Graduation 2025</h1>
+      <p class="subtitle">MOTTO: "Crack the Code, Change the Society"</p>
+    </header>
+
+    <div class="form-container">
+      <div class="form-section">
+        <h2>Student Information</h2>
+        <div class="form-group">
+          <label for="studentName">Student Full Name:</label>
+          <input type="text" id="studentName" required>
+        </div>
+        <div class="form-group">
+          <label for="grade">Class:</label>
+          <select id="grade" required>
+            <option value="">Select Class</option>
+            <option>Baby Class</option>
+            <option>Nursery</option>
+            <option>PP1</option>
+            <option>PP2</option>
+            <option>Grade 1</option>
+            <option>Grade 2</option>
+            <option>Grade 3</option>
+            <option>Grade 4</option>
+            <option>Grade 5</option>
+            <option>Grade 6</option>
+            <option>Grade 7</option>
+            <option>Grade 8</option>
+            <option>Grade 9</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h2>Parent / Guardian Information</h2>
+        <div class="form-group">
+          <label for="parentName">Parent/Guardian Full Name:</label>
+          <input type="text" id="parentName" required>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number:</label>
+          <input type="tel" id="phone" required>
+        </div>
+      </div>
+
+      <div class="action-buttons">
+        <button class="btn btn-primary" id="saveBtn"><i class="fas fa-save"></i> Save Information</button>
+        <button class="btn btn-success" id="downloadBtn"><i class="fas fa-download"></i> Download All Data</button>
+      </div>
+    </div>
+
+    <footer>
+      <p>Copyright © Coding Club 2025</p>
+    </footer>
+  </div>
+
+  <script>
+    const saveBtn = document.getElementById("saveBtn");
+    const downloadBtn = document.getElementById("downloadBtn");
+
+    let graduationData = JSON.parse(localStorage.getItem("graduationData")) || [];
+
+    saveBtn.addEventListener("click", () => {
+      const studentName = document.getElementById("studentName").value.trim();
+      const grade = document.getElementById("grade").value.trim();
+      const parentName = document.getElementById("parentName").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+
+      if (!studentName || !grade || !parentName || !phone) {
+        alert("Please fill in all fields.");
+        return;
+      }
+
+      const entry = {
+        studentName,
+        grade,
+        parentName,
+        phone,
+        timestamp: new Date().toLocaleString(),
+      };
+
+      graduationData.push(entry);
+      localStorage.setItem("graduationData", JSON.stringify(graduationData));
+
+      document.getElementById("studentName").value = "";
+      document.getElementById("grade").value = "";
+      document.getElementById("parentName").value = "";
+      document.getElementById("phone").value = "";
+    });
+
+    downloadBtn.addEventListener("click", () => {
+      if (graduationData.length === 0) {
+        alert("No data available to download.");
+        return;
+      }
+
+      let content = "GRADUATION REGISTRATION DETAILS\n\n";
+      graduationData.forEach((entry, index) => {
+        content += `#${index + 1}\n`;
+        content += `Student Name: ${entry.studentName}\n`;
+        content += `Class: ${entry.grade}\n`;
+        content += `Parent/Guardian: ${entry.parentName}\n`;
+        content += `Phone: ${entry.phone}\n`;
+        content += `Date & Time: ${entry.timestamp}\n`;
+        content += "---------------------------------------------\n\n";
+      });
+
+      const blob = new Blob([content], { type: "text/plain" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "Graduation_Registration_Data.txt";
+      link.click();
+    });
+  </script>
+</body>
+</html>
